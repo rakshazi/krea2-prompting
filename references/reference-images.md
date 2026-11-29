@@ -19,17 +19,7 @@ That split is the whole decision: vision tokens for identity, vision plus latent
 
 ## Files
 
-| File | Destination | Why |
-|---|---|---|
-| `krea2_turbo_fp8_scaled.safetensors` (or a Turbo finetune) | `models/diffusion_models/` | the 8-step model |
-| `qwen3vl_4b_fp8_scaled.safetensors` | `models/text_encoders/` | the VLM that reads the image, `CLIPLoader` type `krea2` |
-| `qwen_image_vae.safetensors` | `models/vae/` | official VAE, decodes the output and feeds the latent route |
-| `krea2_style_reference.safetensors` | `models/loras/` | optional, 436 MB, opens the latent route |
-
-Official files live at `huggingface.co/Comfy-Org/Krea-2`; the LoRA also ships at
-`huggingface.co/ostris/krea2_turbo_style_reference` and on CivitAI as "Krea 2 Style Reference LoRA". The encoder must
-carry its vision tower. The bf16 file always does. fp8 encoded reference images fine on stock ComfyUI 0.45.4; if your
-build errors on image inputs, switch the encoder to bf16.
+The files this route touches, with a folder and a size each, are listed in `references/comfyui-install.md`, "The Krea 2 file set". Two are specific to this route: `krea2_style_reference.safetensors` in `models/loras/` opens the latent pathway for Route B, and the encoder must carry its vision tower. The bf16 file always does. fp8 encoded reference images fine on stock ComfyUI 0.45.4; if your build errors on image inputs, switch the encoder to bf16.
 
 ## Route A: vision tokens, the character route
 

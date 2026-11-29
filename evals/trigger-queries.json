@@ -21,6 +21,13 @@
   { "query": "how much does krea ai cost per month?", "should_trigger": false },
   { "query": "write alt text for this product photo, screen reader friendly", "should_trigger": false },
   { "query": "write me an sdxl prompt for a realistic portrait", "should_trigger": false },
-  { "query": "how do I install comfyui on arch linux", "should_trigger": false },
-  { "query": "prompt for a meme image: our mascot presenting a severed zombie hand, with a speech bubble line over her head", "should_trigger": true }
+  { "query": "prompt for a meme image: our mascot presenting a severed zombie hand, with a speech bubble line over her head", "should_trigger": true },
+  { "query": "set up comfyui for krea 2 on my 16gb card and render a neon alley hero image", "should_trigger": true },
+  { "query": "here is my krea prompt, run it and send me the png, 4 seeds with different seeds so I can pick", "should_trigger": true },
+  { "query": "which krea 2 checkpoint and vae files do I need to download before I can generate anything", "should_trigger": true },
+  { "query": "my krea 2 lora does nothing in comfyui, the image is identical at 0.5 and 1.5", "should_trigger": true },
+  { "query": "cut her out of this render and drop her on a plain background", "should_trigger": true },
+  { "query": "contact sheet of these four frames so I can pick a seed", "should_trigger": true },
+  { "query": "install comfyui with pacman on arch and fix my wayland crash on launch", "should_trigger": false },
+  { "query": "how do I set up a wan 2.2 image to video workflow and download the tottenhan models", "should_trigger": false }
 ]

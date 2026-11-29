@@ -17,20 +17,7 @@ An elegant ballerina performing a perfect arabesque en pointe on a theater stage
 ## AI-assisted prompt using the skill
 
 ```
-A professional dance photograph of a ballerina holding a grand arabesque en pointe on a dark theatre stage, captured in full side profile, her line reading from the supporting foot through the extended back leg to the fingertips. She wears a pale ivory classical tutu with a matte satin bodice. A single hard side light from stage left carves her silhouette out of the near-black stage; a cool rim light traces the extended arm and the arch of the supporting foot, thin haze hanging over the boards. Shot on 85mm at stage level with the full figure sharp, 3:4 vertical crop giving clean air above the extended leg, fine film grain, quiet dramatic mood.
-
-Pose: Ballet Arabesque
-leg_position: The supporting leg is fully extended en pointe, foot vertical in the shoe; the working leg extends straight behind the body at hip height, knee locked, foot pointed.
-arm_position: The front arm reaches forward at chest height with a soft elbow curve; the back arm extends behind at shoulder height, both held in a long classical line.
-hand_position: Fingers elongated and relaxed with a gentle downward curve, wrists soft.
-torso_orientation: Spine elongated and slightly inclined forward, chest lifted, shoulders level and pulled down.
-head_orientation: Head turned to gaze past the front arm toward the horizon, chin level and serene.
-weight_distribution: Nearly all of the weight rests on the supporting foot en pointe, the extended leg carrying none.
-center_of_gravity: Balanced directly over the supporting foot, the extended back leg acting as counterweight.
-muscle_tension: High in the supporting leg, ankle, and core; calm and controlled everywhere else.
-movement_quality: Suspended, elegant, effortless.
-balance: Dynamic, held at the top of the rise.
-silhouette: A long horizontal line through the extended leg and arms balanced on a single vertical column.
+A full-body dance photograph of one ballerina holding an arabesque on pointe on a bare stage, her supporting leg straight on the tip of one satin pointe shoe, the other lifted behind her at hip height, both arms opened in one long line from shoulder to fingertip, chin lifted, gaze past the camera. The composition is a 3:4 vertical frame with the figure centred, the lifted leg crossing the right third, the crown of her head just under the top edge. A hard side key from a single boom carves her silhouette out of a deep charcoal cyclorama, a cool rim running down the trailing arm and a low warm footlight spilling across the boards. The pancake tutu stands out in stiff flat layers of starched white tulle, its satin basque catching a fine sheen, the ribbed cotton of her tights and the laced silk ribbon at her ankle legible. Film grain, faint dust in the beam, quiet concentration.
 ```
 
 <details>

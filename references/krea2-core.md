@@ -81,18 +81,23 @@ Use these as ingredients, then rewrite them into the prompt's own grammar:
 
 ## Resolution table
 
-Choose the ratio first, then the size.
+Choose the ratio first, then a size from that ratio's row. Krea 2 was tuned on a fixed grid of 1K buckets rather than a continuum, so these anchors beat a size you compute yourself.
 
-| Use | Ratio | Typical resolution |
-| --- | ---: | ---: |
-| Portrait / headshot | 1:1 | 1024x1024 or 1536x1536 |
-| Cinematic landscape / hero | 16:9 | 1920x1080 or 2048x1152 |
-| Panoramic tension | 21:9 | 2560x1080 or 3440x1440 |
-| Broad action / environment | 4:3 | 1600x1200 or 2048x1536 |
-| Vertical poster / wallpaper | 2:3 | 1536x2048 or 1440x2160 |
-| Phone poster | 9:16 | 1080x1920 or 1440x2560 |
+| Use | Ratio | 1K anchor | ~2 MP |
+| --- | ---: | ---: | ---: |
+| Portrait / headshot | 1:1 | 1024x1024 | 1408x1408 |
+| Broad action / environment | 4:3 | 1184x896 | 1632x1216 |
+| Side profiles, groups | 3:2 | 1248x832 | 1728x1152 |
+| Cinematic landscape / hero | 16:9 | 1376x768 | 1888x1056, and `2048x1152` lands too |
+| Panoramic tension | 2.35:1 | 1568x672 | 2048x864 |
+| Single subject, vertical | 4:5 | 928x1152 | 1280x1600 |
+| Taller single subject | 3:4 | 896x1184 | 1216x1600 |
+| Vertical poster / wallpaper | 2:3 | 832x1248 | 1152x1728 |
+| Phone poster | 9:16 | 768x1376 | 1056x1888 |
 
-Keep dimensions divisible by 16. The 2048 training size is a per-side reference; the panoramic rows intentionally exceed it on the long edge. A larger canvas helps dense giant-scale or typography compositions; resolution alone cannot rescue a weak prompt.
+The 1K column is Krea's published anchor for that ratio. The 2 MP column is the same ratio scaled to two megapixels, both edges rounded to 32, long edge held under 2048: that is how the ComfyUI resolution resolver computes it. Past 2 MP the cap does the clamping, so a 4 MP ask arrives as 2048x1152 at 16:9 and 2048x864 at 2.35:1. The 3:4 row has no published 1K anchor, so it mirrors the 4:3 anchor; the API enum offers 3:4 even though the user guide's table omits it.
+
+A 21:9 ask maps to `2.35:1`, which is the wide bucket the model ships. Both edges stay divisible by 16 and `scripts/comfy.py` refuses anything else; `928x1152` is the default `--size` for a single vertical subject. Below one megapixel the model starts repeating detail. A bigger canvas buys native detail and cropping room, at roughly twice the wall time for 2 MP, and it buys composition only when the prompt already works.
 
 ## Reverse-engineering a reference into a prompt
 

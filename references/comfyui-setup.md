@@ -1,14 +1,10 @@
-# ComfyUI Setup and Prompt Weighting
+# ComfyUI Wiring, Weighting and LoRA Strength
 
 The files behind the Krea 2 Turbo graph, the RAW checkpoint, the optional prompt-weighting node, LoRA strength, and a troubleshooting table. Read this when wiring the graph, when a LoRA misbehaves, or when a prompt needs mechanical emphasis that words alone will not give. Sampler values are in the SKILL.md settings table.
 
-## The pipeline
+## The file set and the RAW detour
 
-| Component | Recommended file | Note |
-|---|---|---|
-| Diffusion model | `krea2_turbo_fp8_scaled` (or `krea2_turbo_fp8`) | The 8-step distilled turbo checkpoint. |
-| Text encoder | `qwen3vl_4b_fp8_scaled` (or `bf16`) | bf16 is higher precision and heavier on VRAM. |
-| VAE | `qwen_image_vae` | The official pairing. |
+The three files this graph needs, their folders and their download links are in `references/comfyui-install.md`, "The Krea 2 file set". What matters here is that the VAE is `qwen_image_vae` and that the encoder loads with type `krea2`.
 
 The RAW (undistilled) checkpoint is a different job: 52 steps, CFG 3.5, up to 1024. Use RAW to train LoRAs and for slow exploratory variety; LoRAs trained on RAW transfer to Turbo. The guidance from the model authors is "train on RAW, run on Turbo".
 

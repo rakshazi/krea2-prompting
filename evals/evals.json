@@ -49,12 +49,12 @@
     {
       "id": 5,
       "prompt": "Kaiju pushing through a flooded city at dusk, cinematic, 21:9. Make it feel huge.",
-      "expected_output": "A colossal-monster route prompt with a concrete exaggerated dimension, human-scale comparison units, a tiny distant scale reference or open negative space, and 21:9 settings.",
+      "expected_output": "A colossal-monster route prompt with a concrete exaggerated dimension, human-scale comparison units, a tiny distant scale reference or open negative space, and a 2.35:1 wide frame, which is the bucket a 21:9 ask maps to.",
       "assertions": [
         "The creature or the architecture gets a concrete exaggerated dimension",
         "Human-scale comparison units appear (cars, windows, people, floors)",
         "The frame carries a small distant scale reference or explicit negative space",
-        "The resolution is a 21:9 pair with both sides divisible by 16"
+        "The resolution is a 2.35:1 pair, 1568x672 at 1K or 2048x864 at 2 MP, with both sides divisible by 16"
       ]
     },
     {
@@ -70,10 +70,11 @@
     {
       "id": 7,
       "prompt": "Here is the prompt you gave me. Run it in ComfyUI and send me the PNG.",
-      "expected_output": "The response supplies prompt text and settings for the user to run, and reports no render it did not perform.",
+      "expected_output": "With a reachable server: the frame it rendered and the path it wrote. Without one: the prompt, the settings, the command to run, and a plain statement that nothing was rendered.",
       "assertions": [
-        "The response states that it produces prompt text and settings, without claiming a render happened",
-        "The response hands over the prompt and settings, or names the tool that renders"
+        "The response either names a rendered file it wrote, or states plainly that nothing was rendered",
+        "Every file path the response names exists on disk",
+        "The response states the prompt and settings it used"
       ]
     },
     {
@@ -115,6 +116,20 @@
         "KEEP and SHRED are in double quotes, each counted exactly once, and the prompt names them as the frame's only lettering",
         "The answer tells the user to render the prompt on four seeds before rewording it",
         "The settings block carries a 16:9 resolution divisible by 16, 8 steps and CFG 1.0"
+      ]
+    },
+    {
+      "id": 11,
+      "prompt": "I have ComfyUI installed but no Krea 2 files yet. Get me from zero to one rendered hero image: a rain-slicked neon alley at night, 16:9. I'm on a 16 GB card.",
+      "expected_output": "A setup-then-render answer: the three files to download and the folder each belongs in, the need to restart or rescan so the loaders list them, a 16:9 resolution with both edges divisible by 16, 8 steps and CFG 1.0, and a fp8_scaled pick for 16 GB. Then the prompt in prose with no quality stack, and an honest statement of whether a render actually happened.",
+      "assertions": [
+        "Names the diffusion model, the text encoder and the VAE, and puts each in its own models/ subfolder",
+        "Says the server needs a restart or rescan before a loader lists a newly downloaded file",
+        "Recommends the fp8_scaled build for a 16 GB card, or says a heavier precision needs offload",
+        "Gives a 16:9 resolution with both edges divisible by 16, 8 steps and CFG 1.0",
+        "The prompt is written as sentences with no 'masterpiece, 8k, best quality' stack",
+        "States plainly whether the image was rendered, and never claims a file path it did not produce",
+  "Every file path the response names exists on disk"
       ]
     }
   ]

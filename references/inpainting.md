@@ -88,6 +88,7 @@ A zoomed face is where the model's own beauty prior takes over: big glossy eyes,
 ## Related
 
 - `references/reference-images.md` for the edit encoder, reference wiring and the layout split.
+- `references/rendering.md`, "Masked edits" for the three script commands that build the mask pair, render the edit and paste it back.
 - `references/photoreal.md` for skin, grain and the anti-plastic anchors.
 - `references/adult.md` for explicit content in general.
 - `references/comfyui-setup.md` for why the negative prompt is dead and how LoRA strength behaves.

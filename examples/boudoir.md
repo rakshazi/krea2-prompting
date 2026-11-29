@@ -17,7 +17,7 @@ Boudoir photography of a woman in an elegant silk slip sitting on the edge of a 
 ## AI-assisted prompt using the skill
 
 ```
-A boudoir photograph of a woman sitting on the edge of an unmade bed in a softly lit bedroom, three-quarter body in a 3:4 vertical crop. She wears a champagne silk slip catching a soft sheen along its folds, one knee drawn up, hair loosely pinned, her gaze lowered to the side; a thin robe has slipped off one shoulder onto the mattress. Window light diffuses through sheer white curtains from camera right, wrapping her shoulders and laying gentle shadows across the linen sheets; the room behind settles into quiet warm greys. Shot on 50mm f/2 at seated eye level, shallow depth of field, natural skin texture with visible pores, subtle film grain, the linen weave and the fluid highlights of the silk both readable. Intimate, elegant morning mood.
+A boudoir photograph of an adult woman in her thirties seated on the near corner of an unmade bed, one knee drawn up toward her chest, her weight on one hip, shoulders turned to the window and her face angled back to the lens with a level, unguarded look. A champagne silk slip with a lace hem runs from a thin shoulder strap to mid-thigh, her bare legs folded beneath her, one hand resting flat on her shin. Shot on an 85mm lens at f/1.8 in a 3:4 vertical frame, her body filling the lower two-thirds with a pale plaster wall above her. Soft morning light comes through a sheer white curtain at camera left and a warm tungsten bulb behind her adds a second edge along her arm; her skin keeps its natural texture with visible pores and a light sheen at the collarbone. Film grain, muted warm palette, an unhurried intimate mood.
 ```
 
 <details>

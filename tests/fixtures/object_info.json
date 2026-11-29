@@ -1,0 +1,312 @@
+{
+ "CLIPLoader": {
+  "enums": {
+   "type": [
+    "stable_diffusion",
+    "stable_cascade",
+    "sd3",
+    "stable_audio",
+    "mochi",
+    "ltxv",
+    "pixart",
+    "cosmos",
+    "lumina2",
+    "wan",
+    "hidream",
+    "chroma",
+    "ace",
+    "omnigen2",
+    "qwen_image",
+    "hunyuan_image",
+    "flux2",
+    "ovis",
+    "longcat_image",
+    "cogvideox",
+    "lens",
+    "pixeldit",
+    "ideogram4",
+    "boogu",
+    "krea2",
+    "joyimage",
+    "mage",
+    "minimax",
+    "yue2",
+    "flux3",
+    "moss_image",
+    "fibo2",
+    "pan2"
+   ]
+  },
+  "optional": [
+   "device"
+  ],
+  "required": [
+   "clip_name",
+   "type"
+  ]
+ },
+ "CLIPTextEncode": {
+  "optional": [],
+  "required": [
+   "text",
+   "clip"
+  ]
+ },
+ "ConditioningCombine": {
+  "optional": [],
+  "required": [
+   "conditioning_1",
+   "conditioning_2"
+  ]
+ },
+ "ConditioningSetTimestepRange": {
+  "optional": [],
+  "required": [
+   "conditioning",
+   "start",
+   "end"
+  ]
+ },
+ "ConditioningZeroOut": {
+  "optional": [],
+  "required": [
+   "conditioning"
+  ]
+ },
+ "EmptyLatentImage": {
+  "optional": [],
+  "required": [
+   "width",
+   "height",
+   "batch_size"
+  ]
+ },
+ "FluxKontextMultiReferenceLatentMethod": {
+  "optional": [],
+  "required": [
+   "conditioning",
+   "reference_latents_method"
+  ]
+ },
+ "ImageCompositeMasked": {
+  "optional": [
+   "mask"
+  ],
+  "required": [
+   "destination",
+   "source",
+   "x",
+   "y",
+   "resize_source"
+  ]
+ },
+ "KSampler": {
+  "enums": {
+   "sampler_name": [
+    "euler",
+    "euler_cfg_pp",
+    "euler_ancestral",
+    "euler_ancestral_cfg_pp",
+    "heun",
+    "heunpp2",
+    "exp_heun_2_x0",
+    "exp_heun_2_x0_sde",
+    "dpm_2",
+    "dpm_2_ancestral",
+    "lms",
+    "dpm_fast",
+    "dpm_adaptive",
+    "dpmpp_2s_ancestral",
+    "dpmpp_2s_ancestral_cfg_pp",
+    "dpmpp_sde",
+    "dpmpp_sde_gpu",
+    "dpmpp_2m",
+    "dpmpp_2m_cfg_pp",
+    "dpmpp_2m_sde",
+    "dpmpp_2m_sde_gpu",
+    "dpmpp_2m_sde_heun",
+    "dpmpp_2m_sde_heun_gpu",
+    "dpmpp_3m_sde",
+    "dpmpp_3m_sde_gpu",
+    "ddpm",
+    "lcm",
+    "ipndm",
+    "ipndm_v",
+    "deis",
+    "cfgpp_ud10_ab",
+    "res_multistep",
+    "res_multistep_cfg_pp",
+    "res_multistep_ancestral",
+    "res_multistep_ancestral_cfg_pp",
+    "gradient_estimation",
+    "gradient_estimation_cfg_pp",
+    "er_sde",
+    "seeds_2",
+    "seeds_3",
+    "sa_solver",
+    "sa_solver_pece",
+    "ddim",
+    "uni_pc",
+    "uni_pc_bh2"
+   ],
+   "scheduler": [
+    "simple",
+    "sgm_uniform",
+    "karras",
+    "exponential",
+    "ddim_uniform",
+    "beta",
+    "normal",
+    "linear_quadratic",
+    "kl_optimal"
+   ]
+  },
+  "optional": [],
+  "required": [
+   "model",
+   "seed",
+   "steps",
+   "cfg",
+   "sampler_name",
+   "scheduler",
+   "positive",
+   "negative",
+   "latent_image",
+   "denoise"
+  ]
+ },
+ "Krea2OstrisEditModelPatch": {
+  "optional": [],
+  "required": [
+   "model",
+   "kv_cache"
+  ]
+ },
+ "LoadImage": {
+  "optional": [],
+  "required": [
+   "image"
+  ]
+ },
+ "LoadImageMask": {
+  "enums": {
+   "channel": [
+    "alpha",
+    "red",
+    "green",
+    "blue"
+   ]
+  },
+  "optional": [],
+  "required": [
+   "image",
+   "channel"
+  ]
+ },
+ "LoraLoader": {
+  "optional": [],
+  "required": [
+   "model",
+   "clip",
+   "lora_name",
+   "strength_model",
+   "strength_clip"
+  ]
+ },
+ "LoraLoaderModelOnly": {
+  "optional": [],
+  "required": [
+   "model",
+   "lora_name",
+   "strength_model"
+  ]
+ },
+ "ModelSamplingAuraFlow": {
+  "optional": [
+   "sampling"
+  ],
+  "required": [
+   "model",
+   "shift"
+  ]
+ },
+ "PrimitiveFloat": {
+  "optional": [],
+  "required": [
+   "value"
+  ]
+ },
+ "SaveImage": {
+  "optional": [],
+  "required": [
+   "images",
+   "filename_prefix"
+  ]
+ },
+ "SetLatentNoiseMask": {
+  "optional": [],
+  "required": [
+   "samples",
+   "mask"
+  ]
+ },
+ "TextEncodeKrea2OstrisEdit": {
+  "optional": [
+   "vae",
+   "image1",
+   "image2",
+   "image3"
+  ],
+  "required": [
+   "clip",
+   "prompt"
+  ]
+ },
+ "TextEncodeQwenImageEditPlus": {
+  "optional": [
+   "vae",
+   "image1",
+   "image2",
+   "image3"
+  ],
+  "required": [
+   "clip",
+   "prompt"
+  ]
+ },
+ "UNETLoader": {
+  "enums": {
+   "weight_dtype": [
+    "default",
+    "fp8_e4m3fn",
+    "fp8_e4m3fn_fast",
+    "fp8_e5m2"
+   ]
+  },
+  "optional": [],
+  "required": [
+   "unet_name",
+   "weight_dtype"
+  ]
+ },
+ "VAEDecode": {
+  "optional": [],
+  "required": [
+   "samples",
+   "vae"
+  ]
+ },
+ "VAEEncode": {
+  "optional": [],
+  "required": [
+   "pixels",
+   "vae"
+  ]
+ },
+ "VAELoader": {
+  "optional": [],
+  "required": [
+   "vae_name"
+  ]
+ }
+}

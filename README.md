@@ -6,9 +6,9 @@ I can run Krea 2 Turbo on my local hardware now, so I did the obvious thing: spe
 
 I ran it locally because paying a cloud provider by the hour to find out whether one adjective changes the anatomy is a bad business model.
 
-This repo is the result. It is an agent skill for Krea 2 Turbo in ComfyUI: prompts, settings, pose blocks, style names, and a pile of "this wording works, this wording produces tasteful garbage" notes.
+This repo is the result. It is an agent skill for Krea 2 Turbo in ComfyUI: prompts, settings, pose blocks, style names, and a pile of "this wording works, this wording produces tasteful garbage" notes. It also installs ComfyUI, fetches the models, and renders the frame, so one ask can go from an empty machine to a finished image.
 
-Prompting and ComfyUI wiring. No models, no weights, no checkpoint shipped; the reference-image guide links the public files.
+Prompting, ComfyUI setup and rendering. No models, no weights, no checkpoint shipped; the install guide links the public files and the scripts talk to your own server.
 
 To be clear: my day job is Go backend development. I don't have a Hugo Award in Prompt Engineering, and I'm not trying to win one. I just want the image to match the prompt.
 
@@ -36,6 +36,21 @@ Ten topics, two passes by DeepSeek v4.1 Flash: one with only this README and the
 
 The skill is actively used on [rakshazi.me/blog](https://rakshazi.me/blog/), so if you want to see examples of consistent characters with various actions, objects, outfits, etc., check the images in the blog posts.
 
+## From nothing to a rendered image
+
+Four steps, and the agent walks them in one go when you ask for a picture rather than a prompt:
+
+1. **Files.** `references/comfyui-install.md` names the three weights to download (`krea2_turbo_fp8_scaled`, the `qwen3vl_4b_fp8_scaled` encoder, `qwen_image_vae`), the folder each one goes in, and the download commands.
+2. **Server.** One health check, and a clear answer when nothing is listening instead of a fake file path.
+3. **Prompt.** The rest of this repo: sentences, camera, light, material, the right route reference.
+4. **Render.** `references/rendering.md` holds the API graph, the shipped graphs in `assets/`, and `scripts/render.py`, which builds the graph, queues it, downloads the frame and writes a small webp you can actually look at.
+
+```bash
+python3 scripts/render.py --prompt "A photograph of a diner counter at 2am ..." --size 928x1152 --seed 424242
+```
+
+The scripts are stdlib Python plus Pillow: `render.py`, `inpaint.py`, `mask.py`, `compose.py`, `cutout.py`, `contact_sheet.py` and a `comfy.py` health check. `tests/` checks the graph wiring offline and validates every shipped graph against a live server's `/object_info`.
+
 ## What's inside
 
 Everything the agent reads on demand lives in `references/`.
@@ -47,7 +62,9 @@ Everything the agent reads on demand lives in `references/`.
 | `references/krea2-core.md` | Poster text, speech bubbles, screens and app UI, staged props, character replacement, character consistency, composition modules, negative families, resolution table, reference reverse-engineering. |
 | `references/reference-images.md` | Character and style references: two core-node wirings, `Picture N` prompts, the 0.25 layout split and its limits, reference-sheet rules, failure table. |
 | `references/inpainting.md` | changing a picture that already exists. The edit LoRA and Ostris patch stack, the whole-picture prompt rule, removal and contradictions, what a mask cannot do, crop-render-composite for detail, framing the black fill, a failure table. |
-| `references/comfyui-setup.md` | Model files, the RAW checkpoint, `Krea2PromptWeight`, LoRA strength, the enhancer, troubleshooting. |
+| `references/comfyui-setup.md` | Prompt weighting and negative weights, LoRA strength, the RAW checkpoint, the enhancer, troubleshooting. |
+| `references/comfyui-install.md` | Installing ComfyUI, where every file goes, the public Krea 2 file set with sizes, download recipes for Hugging Face and CivitAI, optional node packs, hardware, the verify step. |
+| `references/rendering.md` | The API graph and its wiring rules, the queue loop, a scenes batch, a seed sweep, masked edits end to end, the size table, the failure table. |
 | `references/poses.md` | The 11-field pose schema, usage, taxonomy, the field findings, and hands and held objects. |
 | `references/pose-library.md` | 30 ready-to-paste pose blocks. Copy, paste, stop inventing poses from scratch. |
 | `references/styles.md` | 289 style names, four full examples, two authoring formulas. |
@@ -57,6 +74,9 @@ Everything the agent reads on demand lives in `references/`.
 | `references/cosmic-horror.md` | Eldritch entities, impossible anatomy, dread. |
 | `references/pure-organic-monsters.md` | Strictly biological giants. No metal, no mineral, no cheating. |
 | `examples/` | Ten topics, each prompted twice (generic versus skill), with both renders side by side. |
+| `scripts/` | The renderer and its helpers. Every script takes `--help` and prints one line naming the fix when it fails. |
+| `assets/` | Five postable API-format graphs: txt2img, a LoRA stack, both reference routes, and the masked edit. |
+| `tests/` | Graph wiring, mask geometry, cuts and composites offline; every shipped graph validated against a live server when one is reachable. |
 | `evals/` | Maintenance harness. `trigger-queries.json` says what should activate the skill; `evals.json` says what a correct answer contains; `lint.py` fails when the body outgrows its budget or the same quoted phrase turns up in two files. |
 
 ## The adult one
@@ -71,7 +91,7 @@ The rule of the whole file: the model renders what you state and hedges the rest
 
 The `styles.md` file is 289 style names, four full paragraphs, and two formulas. The full 289-paragraph library lives in a workflow JSON on my machine, and I'm not going to pretend the repo contains text it doesn't. Use the names, steal the formulas, write the paragraph yourself.
 
-## Install
+## Install the skill
 
 Clone it into your agent's skills directory.
 
@@ -93,14 +113,15 @@ The frontmatter follows the [Agent Skills spec](https://github.com/agentskills/a
 
 ## Use
 
-Ask for what you want:
+Ask for what you want, or ask for the whole thing:
 
 - "Make a Krea 2 prompt for a rain-slicked neon alley at night, 16:9 hero crop."
+- "Set up ComfyUI for Krea 2 on my 16 GB card and render that" (install, download, prompt, render).
 - "Turn this reference photo into a prompt, keep the composition."
 - "Give me a pose block for a figure carrying a goat over one shoulder."
 - "Write an adult scene with the tested position geometry." (18+)
 
-The skill gives you a positive prompt and settings. Your ComfyUI still has to render it; I can't do that part from a README. Add a negative prompt only when one specific artifact needs suppressing. At CFG 1.0 the negative branch is decorative.
+With ComfyUI reachable, the skill renders, reads the frame back and tells you what the frame actually shows. Without one, you get the prompt and the settings, and it says plainly that nothing was rendered. Add a negative prompt only when one specific artifact needs suppressing; at CFG 1.0 the negative branch is decorative.
 
 ## The short version
 

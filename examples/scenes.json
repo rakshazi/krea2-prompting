@@ -1,0 +1,5 @@
+[
+  { "name": "diner-01", "prompt": "A photograph of a woman alone in a diner at 2am, warm tungsten light, film grain.", "seed": 424242, "size": "1152x1536", "shift": 4.0 },
+  { "name": "diner-02", "prompt": "A photograph of a man outside the same diner at 2am, harsh street lamp, film grain.", "seed": 884310, "width": 1152, "height": 1536, "negative": "blurry, watermark, extra fingers" },
+  { "name": "counter-wide", "prompt": "A wide photograph of an empty diner counter at 2am, tungsten light, reflections on the chrome.", "seed": 137099, "size": "2048x1152" }
+]

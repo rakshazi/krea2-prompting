@@ -1,24 +1,30 @@
 ---
 name: krea2-prompting
 description: >-
-  Write, revise or debug image prompts and sampler settings for Krea 2 and Krea 2 Turbo in ComfyUI. Use when the user
-  asks for an image prompt (Krea 2 is assumed when no model is named), only describes the picture they want, or asks
-  about reference images, character consistency, pose or style blocks, speech bubbles, Krea 2 settings, or NSFW/18+
-  images. Returns prompt text, settings and wiring; runs no renders.
+  Set up ComfyUI for Krea 2, download its checkpoints, LoRAs and VAE, then render images end to end: write or debug
+  the prompt, pick size and sampler settings, build and queue the API graph, fetch the frame and judge it. Use when the
+  user asks for an image (Krea 2 is assumed when no model is named), an image prompt, a render, a batch or seed sweep,
+  a masked edit, a LoRA or model install, a first-time ComfyUI setup, a broken workflow, or asks about reference
+  images, character consistency, pose or style blocks, speech bubbles, Krea 2 settings, or NSFW/18+ images.
 license: CC-BY-SA-4.0. Full text in LICENSE.
 compatibility: >-
-  Text-only: no scripts, network, GPU, or ComfyUI endpoint required. The agent needs file-read access to load
-  references/ on demand. Hosted clients with content filters may block references/adult.md, which is 18+.
+  Writing prompts and settings needs file reads only. Rendering needs python3 and a reachable ComfyUI (default
+  http://127.0.0.1:8188, or $COMFY_URL) with the Krea 2 files installed; Pillow for the image helpers, and the
+  Ultralytics detector pack for `scripts/mask.py --detect`. Hosted clients with content filters may block
+  references/adult.md, which is 18+.
 metadata:
-  version: "1.5.2"
+  version: "2.0.0"
   author: rakshazi
   source: https://github.com/rakshazi/krea2-prompting
-  tested-on: Krea 2 Turbo, qwen3vl_4b encoder, qwen_image_vae, 8 steps, CFG 1.0, reference images on ComfyUI 0.45.4
+  tested-on: >-
+    ComfyUI 0.45.4 and 0.46.3; Krea 2 Turbo fp8_scaled and Turbo finetunes; qwen3vl_4b_fp8_scaled and an
+    uncensored Qwen3-VL encoder; qwen_image_vae; 8 steps, CFG 1.0, euler; reference images, LoRA stacks and masked
+    edits
 ---
 
 # Krea 2 Turbo Prompting
 
-Turn a visual brief, reference image, or scene idea into a copy-ready Krea 2 Turbo prompt plus ComfyUI settings. Describe what is visible, where it sits, how light hits materials, and what camera would capture it. The output is prompt text and settings; the user renders in ComfyUI.
+Turn a visual brief, reference image, or scene idea into a copy-ready Krea 2 Turbo prompt plus ComfyUI settings, and render it when a ComfyUI server is reachable. Describe what is visible, where it sits, how light hits materials, and what camera would capture it.
 
 ## Mental model
 
@@ -45,7 +51,7 @@ Krea 2 Turbo in ComfyUI. Recommend these as defaults.
 | Text encoder | `qwen3vl_4b` | fp8_scaled (lighter) or bf16 (higher precision, more VRAM). |
 | VAE | `qwen_image_vae` | If colours or fine texture look subtly off, check this first. |
 
-Aspect ratio follows the composition: `1:1` product/portrait, `16:9` cinematic/hero, `21:9` panoramic, `2:3` or `9:16` poster/phone, `4:3` broad environment. Pixel sizes per ratio are in `references/krea2-core.md`.
+Aspect ratio follows the composition: `1:1` product/portrait, `16:9` cinematic/hero, `2.35:1` panoramic (a 21:9 ask lands here), `4:5` or `2:3` or `9:16` poster/phone, `4:3` broad environment. Pixel sizes per ratio are in `references/krea2-core.md`, "Resolution table".
 
 A community finetune may ship its own text encoder, VAE, shift and sampler: take those from its model card. The CFG value and everything about prompting still apply.
 
@@ -64,6 +70,19 @@ A reliable sentence frame:
 > A [medium/style] of [subject], [appearance and action], set in [environment]. The composition uses [shot, angle, lens], placing [subject] relative to [frame and other elements]. Light comes from [direction/source] with [shadow and palette]. [Materials and micro-detail] stay visible, creating a [mood] atmosphere. [Restrictions].
 
 Make spatial relationships grammatical and explicit (left/right thirds, foreground/midground/background, contact with surfaces, what extends beyond the frame). Name a concrete medium (`editorial fashion photography`, `documentary photograph`, `architectural photography`) where a weaker prompt says `beautiful` or `nice`.
+
+## End to end
+
+One ask covers the whole chain: install, files, prompt, render, verdict. Walk it in this order, and skip to the step the brief actually needs.
+
+1. **Check the server.** `python3 scripts/comfy.py` prints its version, or one line naming the fix. When ComfyUI is unreachable, answer with the prompt, the settings and the command to run, and say the render did not happen. That is a complete answer.
+2. **Get the files in place.** A first install, a missing loader file, a LoRA to add: `references/comfyui-install.md` has the install routes, the folder map, the download recipes and the verify step.
+3. **Write the prompt.** Workflow below: classify, read one route reference, lock the composition, draft in the sentence frame, check every line of "Every prompt".
+4. **Render.** `references/rendering.md` holds the graph, a scenes batch, a seed sweep and the failure table, and lists the scripts: `render.py`, `inpaint.py`, `mask.py`, `compose.py`, `cutout.py`, `contact_sheet.py`, plus the `comfy.py` health check.
+5. **Look at the frame.** Read the webp the render wrote and judge it against the brief before reporting. A path with no look is not a verdict.
+6. **Report** with the closing shape below: path, settings, and what the frame shows.
+
+The server is optional. Without one, the skill still writes prompts and settings, and says plainly that nothing was rendered. Never invent a file path or a render you did not run.
 
 ## Workflow
 
@@ -90,6 +109,8 @@ Each row is a tested failure with its fix. The reference holds the exact wording
 
 | In the brief | Do this | Wording and receipts |
 |---|---|---|
+| "Make me this image" rather than a prompt | Write the prompt, then render it: graph, scripts and failures are in `references/rendering.md`. Read the webp before you reply, and report what the frame actually shows. | `references/rendering.md` |
+| A LoRA or checkpoint the server does not list | Install it and prove the loader sees it before queuing anything. | `references/comfyui-install.md`, "Verify before you render" |
 | A line longer than five words, or a speech bubble | Generate one blank bubble and typeset the line after the render. Ask for the bubble up front, or the head fills the top of the frame. | `references/krea2-core.md`, "Text and lettering" |
 | A screen: chart, chat window, terminal or dashboard | Generate the screen area empty and paste a real screenshot over it. Rewording never fixes a whole interface. | `references/krea2-core.md`, "Text and lettering" |
 | A hand holding an object | An open palm presenting it, or a cuff, handle or stick for the fist to wrap. Name the contact. A closed fist on a bare object breaks, and a cup at chest height swallows the fingers behind it. | `references/poses.md`, "Hands and held objects" |
@@ -112,7 +133,9 @@ Read the reference that matches the picture. Each loads only when read.
 - **`references/photoreal.md`**: any realistic photograph (portrait, product, landscape, architecture, street, editorial). **The default for website and landing-page imagery.** Camera, lens, film and light vocabulary, skin tone, genre recipes with example prompts.
 - **`references/krea2-core.md`**: posters and lettering, bubbles and screens, staged props, character replacement, the identity block for a recurring character, composition modules, negative families for a live-negative path, the resolution table, and turning a reference image into a prompt.
 - **`references/reference-images.md`**: a character, outfit or style that must come from a picture. Both ComfyUI wirings (vision tokens for identity, reference latents for style), the `Picture N` prompt shape, the layout split, reference-sheet rules, a failure table.
-- **`references/comfyui-setup.md`**: wiring the base graph, the RAW checkpoint, prompt weighting, LoRA strength, troubleshooting.
+- **`references/comfyui-install.md`**: installing ComfyUI, the folder map, the public Krea 2 file set with sizes, download recipes for Hugging Face and CivitAI, optional node packs, hardware. Read before a first render, or when a loader cannot find a model.
+- **`references/rendering.md`**: the API graph and its wiring rules, the queue loop, the seven scripts, a scenes batch, a seed sweep, masked edits end to end, the size table, the failure table. Read when the frame itself is wanted.
+- **`references/comfyui-setup.md`**: prompt weighting and negative weights, LoRA strength, the RAW checkpoint, and the troubleshooting table.
 - **`references/poses.md`**: a pose that must be exact. The 11-field schema and how to adapt it. **`references/pose-library.md`** holds 30 ready-to-paste blocks.
 - **`references/styles.md`**: locking a named aesthetic. A 289-entry style index, four full paragraphs, two authoring formulas.
 - **`references/adult.md`**: adult / NSFW photography (18+). Register control, explicit vocabulary, position geometry, multi-person rules, a tested failure table, and translating a crude brief into prose.
@@ -131,6 +154,15 @@ Positive Prompt
 Settings
 Resolution: [width x height]   Aspect ratio: [ratio]
 Krea 2 Turbo (ComfyUI): 8 steps, CFG 1.0, euler, shift 4.0 + beta
+```
+
+When you rendered, add:
+
+```
+Render
+Path: [the webp path]
+Settings: [size, seed, steps, cfg, sampler, shift]
+Verdict: [what the frame does match, and the one thing it misses]
 ```
 
 End with one line telling the user to render four seeds before rewording anything. Add a short negative prompt only when a specific artifact needs suppressing. Never claim a prompt you wrote was tested unless it was.

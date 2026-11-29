@@ -124,9 +124,19 @@ Thirteen same-seed variants (1152x1536, fixed seed, 8 steps, CFG 1.0, Krea 2 NSF
 
 ## Settings
 
-The SKILL.md settings table applies unchanged. `3:4` (1152x1536) and `2:3` (1088x1632) are the workhorse ratios for single subjects; wide acts and side profiles want `3:2` (1632x1088) or `16:9`. Squeezing a width-hungry act into a tall frame invites artifacts; match the ratio to the geometry of the act.
+The SKILL.md settings table applies unchanged. `4:5` (928x1152) and `3:4` (896x1184) are the workhorse ratios for single subjects; wide acts and side profiles want `3:2` (1248x832) or `16:9` (1376x768), and a 2 MP size from the same row in `references/krea2-core.md` for a delivery frame. Squeezing a width-hungry act into a tall frame invites artifacts; match the ratio to the geometry of the act.
 
 Findings marked tested come from Krea 2 NSFW finetunes; base-model and other finetune behavior may differ. In the failure table, KNP means the `Krea2PromptWeight` node from `comfyui-setup.md`.
+
+## Checkpoint and encoder
+
+**Recommendation: run an NSFW finetune with an uncensored text encoder.** Every tested line in this file came from that pairing, and it is what makes explicit vocabulary land. On the stock Turbo build the same prompt grammar holds, and refusals arrive as a made-up garment, a tighter crop, or soft generalized anatomy where the prompt named something specific.
+
+- **Checkpoint.** A Krea 2 finetune trained on explicit material, published on CivitAI. `Lustify v10` (`lustifyNSFWCheckpoint_v10Krea2`) is the one behind the runs recorded here, and it ships as a bare diffusion model with no VAE inside: loaded through `CheckpointLoaderSimple` it fails with `VAE is invalid: None`. Load it with `UNETLoader` or `UnetLoaderGGUF` and wire `qwen_image_vae` separately, the way `references/rendering.md` does, which is also what the scripts emit. A finetune published as a full checkpoint that carries its own VAE is the case where `CheckpointLoaderSimple` loads everything in one node.
+- **Text encoder.** An uncensored Qwen3-VL 4B build, for example the `heretic` fp8 export, in `text_encoders/`. It keeps the vision tower, so reference images still work, and it stops rewriting explicit clauses into something safer. `references/reference-images.md` has the same pairing in its verification note.
+- **Settings.** Take steps, shift and sampler from the finetune's own model card. CFG `1.0` and everything in the SKILL.md settings table still apply, and the prompt rules below are what carries the result.
+
+The pairing is a recommendation rather than a requirement: a plain Turbo render of an explicit scene comes back tamer, with more re-rolls per usable frame.
 
 ## Failure table
 

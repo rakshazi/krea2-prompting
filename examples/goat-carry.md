@@ -17,20 +17,7 @@ A shepherd carrying a goat over his shoulder, walking through a green mountain m
 ## AI-assisted prompt using the skill
 
 ```
-A documentary photograph of a shepherd carrying a goat over one shoulder along a grass ridge in a mountain meadow at golden hour, full body in frame, 3:4 vertical crop. He wears a worn canvas jacket and rubber boots; the goat rides draped across his shoulders with its head hanging calmly behind his back. The camera holds at eye level, 35mm environmental, a low raking sun from camera right stretching his shadow across the grass, warm rim light through the goat's ear fur and the shepherd's weathered face, thin haze lying over the valley beyond. Film grain, natural colour, unhurried rural mood.
-
-Pose: Carrying a Goat Over Shoulder
-leg_position: A stable walking stance, lead foot planted on the uneven grass and the trailing leg mid-push, knees soft.
-arm_position: One arm supports the goat over the shoulder while the opposite arm balances naturally.
-hand_position: Firm grip securing the goat's forelegs, the opposite hand relaxed and open.
-torso_orientation: A slight lean opposite the carried load, shoulders squared to the path ahead.
-head_orientation: Neutral with a forward gaze.
-weight_distribution: Shifted slightly toward the supporting side.
-center_of_gravity: Offset toward the load.
-muscle_tension: Moderate to high in the shoulders, back, and legs.
-movement_quality: Strong, deliberate, and efficient.
-balance: Stable despite the asymmetrical load.
-silhouette: Asymmetrical silhouette emphasizing the elevated goat.
+A documentary photograph of a shepherd carrying a goat on his shoulders along a high mountain track, the animal's body draped behind his neck, its forelegs gathered in the crook of his right elbow with his right hand steadying them, his left arm swinging free, his torso leaning slightly away from the load. He wears a worn olive canvas jacket, grey wool trousers and mud-caked boots; the goat is a black-and-tan long-haired breed with curled horns and a coarse coat catching a rim of gold. Shot on a 35mm lens at f/4 from a low three-quarter angle in a 3:4 vertical frame, the pair filling the middle two-thirds, the track running out of the bottom edge, the ridge and a scatter of grazing animals small in the upper third. Late golden side light, long shadows across the grass, dust in the air, muted documentary colour, film grain.
 ```
 
 <details>

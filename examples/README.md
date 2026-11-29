@@ -6,12 +6,12 @@ Ten topics, prompted twice: first with only a file list as context, then with th
 
 ## How these were generated
 
-Both prompt sets come from DeepSeek v4.1 Flash, generated in two passes:
+Two passes, ten topics each.
 
-1. **File list only.** The model was given README.md and the list of the skill's files, without their contents and without any other details, and asked to generate ten prompts that might be relevant to the README contents and the file list.
-2. **Full skill.** The same model was then given the full skill contents, including all reference files, and asked to generate prompts for the same ten topics, this time with domain knowledge.
+1. **File list only (generic pass, original run).** The model was given README.md and the list of the skill's files, without their contents and without any other details, and asked to generate ten prompts that might be relevant to the README contents and the file list. Those renders are untouched.
+2. **Full skill (skill pass, regenerated).** A fresh agent loaded `SKILL.md` and the references each topic needs, was given the ten generic prompts as topic seeds only, and wrote one prompt per topic from the skill's own rules. It had no access to the earlier skill pass: `examples/` was off limits for the run, so the old answers could not leak into the new ones. Nothing was rendered during authoring, and the agent wrote no image itself.
 
-The model saw no other details and no intermediate results.
+Both passes were rendered with the same script at a fixed seed, 8 steps, CFG 1.0, 1152x1536, so the pairs differ only in the prompt. The canvas is pinned there to match the untouched generic renders; it sits off the skill's current default size, which is one of Krea 2's 1K anchors.
 
 ## [Window Portrait](./window-portrait.md)
 
