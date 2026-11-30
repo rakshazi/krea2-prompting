@@ -13,13 +13,12 @@ compatibility: >-
   Ultralytics detector pack for `scripts/mask.py --detect`. Hosted clients with content filters may block
   references/adult.md, which is 18+.
 metadata:
-  version: "2.0.0"
+  version: "2.0.1"
   author: rakshazi
   source: https://github.com/rakshazi/krea2-prompting
   tested-on: >-
-    ComfyUI 0.45.4 and 0.46.3; Krea 2 Turbo fp8_scaled and Turbo finetunes; qwen3vl_4b_fp8_scaled and an
-    uncensored Qwen3-VL encoder; qwen_image_vae; 8 steps, CFG 1.0, euler; reference images, LoRA stacks and masked
-    edits
+    ComfyUI 0.45.4 and 0.46.3; Krea 2 Turbo fp8_scaled and Turbo finetunes; qwen3vl_4b_fp8_scaled; qwen_image_vae;
+    8 steps, CFG 1.0, euler; reference images, LoRA stacks and masked edits
 ---
 
 # Krea 2 Turbo Prompting
@@ -48,7 +47,7 @@ Krea 2 Turbo in ComfyUI. Recommend these as defaults.
 | Shift (mu) | `1.15` compact and grainy, `4.0` smooth and slim | A style dial, independent of the scheduler. `1.15` reads denser and bolder with compact, stockier proportions and grainier skin with more visible surface defects. `4.0` reads cleaner and smoother with taller, slimmer proportions. |
 | Recommended | `4.0` + `beta` for illustration | Cleanest linework with the most small detail. Swap to `1.15` + `beta` when the brief wants a compact, denser-ink build, and to `simple` when it wants flat poster-like fills. |
 | Resolution | Native `2048`; minimum `1024`; dims divisible by 16 | Trained at 2048. Generate native; avoid gen-at-1024-then-upscale. Panoramic ratios widen the long edge past it. |
-| Text encoder | `qwen3vl_4b` | fp8_scaled (lighter) or bf16 (higher precision, more VRAM). |
+| Text encoder | `qwen3vl_4b` | fp8_scaled (lighter) or bf16 (higher precision, more VRAM). Keep the stock build: an abliterated "heretic" build renders flatter and follows the prompt less, `references/adult.md`, "Checkpoint and encoder". |
 | VAE | `qwen_image_vae` | If colours or fine texture look subtly off, check this first. |
 
 Aspect ratio follows the composition: `1:1` product/portrait, `16:9` cinematic/hero, `2.35:1` panoramic (a 21:9 ask lands here), `4:5` or `2:3` or `9:16` poster/phone, `4:3` broad environment. Pixel sizes per ratio are in `references/krea2-core.md`, "Resolution table".

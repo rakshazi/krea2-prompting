@@ -130,11 +130,13 @@ Findings marked tested come from Krea 2 NSFW finetunes; base-model and other fin
 
 ## Checkpoint and encoder
 
-**Recommendation: run an NSFW finetune with an uncensored text encoder.** Every tested line in this file came from that pairing, and it is what makes explicit vocabulary land. On the stock Turbo build the same prompt grammar holds, and refusals arrive as a made-up garment, a tighter crop, or soft generalized anatomy where the prompt named something specific.
+**Recommendation: run an NSFW finetune with the stock Qwen3-VL encoder.** Every tested line in this file came from that pairing. The finetune is what makes explicit vocabulary land, and the encoder needs no uncensoring to carry it through. On a plain Turbo checkpoint the same prompt grammar holds, and refusals arrive as a made-up garment, a tighter crop, or soft generalized anatomy where the prompt named something specific.
 
 - **Checkpoint.** A Krea 2 finetune trained on explicit material, published on CivitAI. `Lustify v10` (`lustifyNSFWCheckpoint_v10Krea2`) is the one behind the runs recorded here, and it ships as a bare diffusion model with no VAE inside: loaded through `CheckpointLoaderSimple` it fails with `VAE is invalid: None`. Load it with `UNETLoader` or `UnetLoaderGGUF` and wire `qwen_image_vae` separately, the way `references/rendering.md` does, which is also what the scripts emit. A finetune published as a full checkpoint that carries its own VAE is the case where `CheckpointLoaderSimple` loads everything in one node.
-- **Text encoder.** An uncensored Qwen3-VL 4B build, for example the `heretic` fp8 export, in `text_encoders/`. It keeps the vision tower, so reference images still work, and it stops rewriting explicit clauses into something safer. `references/reference-images.md` has the same pairing in its verification note.
+- **Text encoder.** The stock Qwen3-VL 4B build this skill installs (`references/comfyui-install.md`, "The Krea 2 file set"), fp8_scaled or bf16. It keeps the vision tower, so reference images still work, and it renders explicit clauses as written: "pussy fully visible with parted labia" and "only the base visible" both landed on the first seed at CFG 1.0 and 8 steps, and a facial scene asking for thick white cum across her cheek and the flat of her tongue came back at full explicitness. `references/reference-images.md` has the same pairing in its verification note.
 - **Settings.** Take steps, shift and sampler from the finetune's own model card. CFG `1.0` and everything in the SKILL.md settings table still apply, and the prompt rules below are what carries the result.
+
+**An abliterated ("heretic") encoder costs quality and buys nothing.** Heretic's own author says so: directional ablation bends the hidden states of refused inputs toward harmless ones, so the diffusion model receives perturbed representations and never rawer ones, and the content does not come back more explicit. A same-seed A/B on the prompts in this file, one `CLIPLoader` swap and nothing else, agrees. The stock encoder rendered every explicit scene and did it better: a vulva with hood, lips and a visible opening where the abliterated build draws a decorative fold, a cock with ridge, veins and a foreskin line where it draws a smooth gradient, fluid that hangs and strings instead of flat white dots, a glass toy that reads as glass, cleaner hands and feet, and closer adherence to framing clauses. A finetune buys the register; an abliterated encoder spends prompt adherence to buy nothing.
 
 The pairing is a recommendation rather than a requirement: a plain Turbo render of an explicit scene comes back tamer, with more re-rolls per usable frame.
 
@@ -145,6 +147,7 @@ The index by symptom: start here when a render came back wrong. Hair ties, marks
 | Symptom | Cause | Fix |
 |---|---|---|
 | Tasteful result despite explicit intent | euphemism or "tasteful/artistic" phrasing | plain nouns + what the camera sees |
+| Explicit content renders, but flat: generic anatomy, mushed fingers, droplets as flat dots | an abliterated ("heretic") encoder in the text-encoder slot | the stock Qwen3-VL build; "Checkpoint and encoder" above |
 | Genitals missing in an open pose | anatomy named vaguely ("between her legs") | name the vulva/labia/pussy and its state |
 | Act shows bodies but nothing connects | contact point unstated | name what enters what, and how much is visible |
 | Cloned faces with 2+ people | no per-person description | "The first is..., The second is..." |

@@ -26,7 +26,7 @@ Agent Skills repo: Markdown that an image-prompting and rendering agent reads, p
 ## Boundaries
 
 - Always: `python3 evals/lint.py` and `python3 -m unittest discover -s tests` exit 0 before handoff.
-- Never: leak env-specific details (host paths, instance ids, the owner's private LoRA catalogue). The public Krea 2, Lustify and heretic file names are already published in this repo; a new weight the owner trained stays out.
+- Never: leak env-specific details (host paths, instance ids, the owner's private LoRA catalogue). The public Krea 2 and Lustify file names are already published in this repo; a new weight the owner trained stays out.
 
 ## Pointers
 
